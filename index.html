@@ -731,7 +731,7 @@
         <div class="reveal">
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
-            <span data-i18n="hero_pill">v2.1.1 • رفيق المذاكرة والعمل • تحديثات تلقائية</span>
+            <span data-i18n="hero_pill">v2.3.0 • رفيق المذاكرة والعمل • تحديثات تلقائية</span>
           </div>
           <h1>
             <span class="gold-grad" data-i18n="hero_title">رفيقك الذكي على سطح المكتب للمذاكرة والتركيز</span>
@@ -793,8 +793,8 @@
             <div class="stat-lbl" data-i18n="st_local">بياناتك محلية على جهازك</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-num">v2.1.1</div>
-            <div class="stat-lbl" data-i18n="st_ver">تحديث تلقائي مدمج</div>
+            <div class="stat-num" data-count="7" data-suffix="">0</div>
+            <div class="stat-lbl" data-i18n="st_ver">بوسترات فخمة قابلة للتبديل</div>
           </div>
         </div>
       </div>
@@ -854,11 +854,20 @@
 
           <div class="bento-card">
             <div>
-              <h3 data-i18n="b2_t">بوستر المكافأة والمستويات</h3>
-              <p data-i18n="b2_d">كل جلسة تركيز ومهمة بتزوّد خبرتك ومكافأتك وتحفّزك تكمل.</p>
+              <h3 data-i18n="b2_t">7 بوسترات فخمة + حفظ PNG</h3>
+              <p data-i18n="b2_d">بدّل بين 7 تصميمات حصرية باسم رفيقك المخصص واحفظ بطاقة إنجازاتك بدقة عالية.</p>
+              <div style="margin-top: 12px;">
+                <div class="slide-tabs" id="posterTabs" role="tablist">
+                  <div class="slide-indicator" id="posterInd"></div>
+                  <button class="slide-tab active" data-poster="assets/poster_arcana.png?v=5" data-i18n="ps_arcana">الفلكي</button>
+                  <button class="slide-tab" data-poster="assets/poster_hunter.png?v=5" data-i18n="ps_hunter">الصياد</button>
+                  <button class="slide-tab" data-poster="assets/poster_cinema.png?v=5" data-i18n="ps_cinema">السينمائي</button>
+                  <button class="slide-tab" data-poster="assets/poster_grandmaster.png?v=5" data-i18n="ps_gm">الملكي</button>
+                </div>
+              </div>
             </div>
             <div class="media-center poster">
-              <img class="qt-shot" src="assets/wanted_poster.png?v=4" alt="Rio Wanted Poster" data-zoom />
+              <img class="qt-shot" id="posterImg" src="assets/poster_arcana.png?v=5" alt="Rio Collectible Poster" data-zoom />
             </div>
           </div>
         </div>
@@ -1059,7 +1068,7 @@
 
   <footer>
     <div class="wrap foot-row">
-      <span data-i18n="foot">Rio Companion v2.1.1 — رفيق المذاكرة والتركيز</span>
+      <span data-i18n="foot">Rio Companion v2.3.0 — رفيق المذاكرة والتركيز</span>
       <a href="https://github.com/Nohakamal-139/rio-companion/releases" target="_blank" rel="noopener">GitHub Releases</a>
     </div>
   </footer>
@@ -1191,6 +1200,15 @@
       }, 120);
     });
 
+    const posterImg = document.getElementById("posterImg");
+    const repositionPoster = bindSlidingTabs("posterTabs", "posterInd", (btn) => {
+      posterImg.style.opacity = "0.22";
+      setTimeout(() => {
+        posterImg.src = btn.getAttribute("data-poster");
+        posterImg.style.opacity = "1";
+      }, 120);
+    });
+
     // 6. Bento Mouse Spotlight
     document.querySelectorAll(".bento-card").forEach((card) => {
       card.addEventListener("mousemove", (e) => {
@@ -1227,7 +1245,7 @@
         nav_start: "التثبيت",
         nav_security: "الأمان",
         nav_dl: "تحميل للويندوز",
-        hero_pill: "v2.1.1 • رفيق المذاكرة والعمل • تحديثات تلقائية",
+        hero_pill: "v2.3.0 • رفيق المذاكرة والعمل • تحديثات تلقائية",
         hero_title: "رفيقك الذكي على سطح المكتب للمذاكرة والتركيز",
         hero_sub: "سواء بتذاكر طب، هندسة، برمجة أو بتشتغل على اللابتوب — ريو بيعيش معاك على الشاشة بأوضة مذاكرة حيّة، أوامر صوتية بالمصري والإنجليزي، تذكيرات ذكية، و13 خامة كريستال 3D.",
         hero_dl: "حمّل ريو للويندوز مجاناً",
@@ -1242,10 +1260,10 @@
         st_crystals: "خامة كريستال 3D",
         st_fps: "حركة ورسوم ناعمة",
         st_local: "بياناتك محلية على جهازك",
-        st_ver: "تحديث تلقائي مدمج",
+        st_ver: "بوسترات فخمة قابلة للتبديل",
         room_lbl: "STUDY ROOM • 60FPS",
         room_title: "أوضة مذاكرة حيّة تتكيّف مع يومك",
-        room_desc: "سواء بتذاكر محاضراتك، بتستخدم أدوات AI، أو بتحل مسائل وبرمجة — أوضة ريو بتتغير تلقائياً مع البرنامج المفتوح بنور أباجورة دافي وشاشة مضيئة بنعومة.",
+        room_desc: "سواء بتذاكر محاضراتك، بتستخدم أدوات AI، أو بتفتح يوتيوب أو أي برنامج — تقدر تسمّي مودك الخاص وتربطه بأي موقع أو تطبيق وأوضة ريو تقلب عليه تلقائياً.",
         rm_ai: "شات AI",
         rm_study: "مذاكرة",
         rm_ps: "بروبلم سولفينج",
@@ -1255,8 +1273,12 @@
         bento_desc: "لقطات حقيقية من ثيم «عنبر ليلي» — اضغط على أي صورة للتكبير.",
         b1_t: "13 خامة كريستال 3D وملابس وإكسسوارات",
         b1_d: "تبدأ بخامتي «كلاسيك» و«أوبسيديان»، ومع كل جلسة تركيز ومستوى جديد بتفتح خامات كريستال أندر وتغيّر ستايل ريو لحظياً.",
-        b2_t: "بوستر المكافأة والمستويات",
-        b2_d: "كل جلسة تركيز ومهمة بتزوّد خبرتك ومكافأتك وتحفّزك تكمل.",
+        b2_t: "7 بوسترات فخمة + حفظ PNG",
+        b2_d: "بدّل بين 7 تصميمات حصرية باسم رفيقك المخصص واحفظ بطاقة إنجازاتك بدقة عالية.",
+        ps_arcana: "الفلكي",
+        ps_hunter: "الصياد",
+        ps_cinema: "السينمائي",
+        ps_gm: "الملكي",
         b3_t: "كارت «اتأكد / فكّرني» التفاعلي",
         b3_d: "بيسألك خلّصت مهمتك ولا لسه ويستنى ردك — تعلّم إنها تمت أو تأجّلها بضغطة.",
         b4_t: "بطاقة ملخص اليوم الذكية",
@@ -1305,7 +1327,7 @@
         soon_t: "اطلب شخصيتك الخاصة",
         soon_d: "قريباً هتقدر تطلب تصميم شخصية حصرية ليك تشتغل مع كل هدوم وإكسسوارات وحركات أوضة المذاكرة في ريو.",
         soon_sub: "قيد التطوير في المرحلة القادمة",
-        foot: "Rio Companion v2.1.1 — رفيق المذاكرة والتركيز"
+        foot: "Rio Companion v2.3.0 — رفيق المذاكرة والتركيز"
       },
       en: {
         brand: "Rio Companion",
@@ -1314,7 +1336,7 @@
         nav_start: "Install",
         nav_security: "Security",
         nav_dl: "Download",
-        hero_pill: "v2.1.1 • Study & Focus Companion • Auto-Updates",
+        hero_pill: "v2.3.0 • Study & Focus Companion • Auto-Updates",
         hero_title: "Your Smart Desktop Companion for Deep Focus",
         hero_sub: "Whether you're studying medicine, engineering, coding, or working on your laptop — Rio lives on your desktop with a live study room, voice & AI chat, smart check-ins, and 13 3D crystal materials.",
         hero_dl: "Download for Windows (Free)",
@@ -1329,10 +1351,10 @@
         st_crystals: "3D Crystal Materials",
         st_fps: "Smooth 60fps Motion",
         st_local: "Local-First Privacy",
-        st_ver: "Built-in Auto-Updater",
+        st_ver: "Collectible Poster Styles",
         room_lbl: "STUDY ROOM • 60FPS",
         room_title: "A Live Study Room That Adapts to Your Day",
-        room_desc: "Studying lectures, chatting with AI, or solving problems — Rio's room adapts automatically to your active app under a warm desk lamp and soft screen glow.",
+        room_desc: "Studying lectures, chatting with AI, or watching tutorials — name your own custom room modes and link them to any app or browser tab for automatic switching.",
         rm_ai: "AI Chat",
         rm_study: "Study",
         rm_ps: "Problem Solving",
@@ -1342,8 +1364,12 @@
         bento_desc: "Real screenshots in Amber Dark — click any image to zoom.",
         b1_t: "13 3D Crystal Materials & Outfits",
         b1_d: "Start with Classic & Obsidian, and unlock rare glowing crystals as you level up through focus sessions.",
-        b2_t: "Bounty Poster & Level Progression",
-        b2_d: "Every focus session and completed task grows your XP & keeps you motivated.",
+        b2_t: "7 Collectible Posters + PNG Export",
+        b2_d: "Switch between 7 metallic glass poster styles with your custom companion name and save in 2x PNG.",
+        ps_arcana: "Arcana",
+        ps_hunter: "Hunter",
+        ps_cinema: "Cinema",
+        ps_gm: "Grandmaster",
         b3_t: "Interactive Check-in & Reminder Cards",
         b3_d: "Rio asks if you finished your task and waits for your answer — mark done or snooze in one click.",
         b4_t: "Smart Daily Briefing",
@@ -1392,7 +1418,7 @@
         soon_t: "Custom Character Commissions",
         soon_d: "Soon you'll be able to commission an exclusive character designed to work with all Rio outfits and animations.",
         soon_sub: "Planned for an upcoming release",
-        foot: "Rio Companion v2.1.1 — Study & Focus Companion"
+        foot: "Rio Companion v2.3.0 — Study & Focus Companion"
       }
     };
 
@@ -1411,7 +1437,7 @@
           else el.textContent = d[k];
         }
       });
-      setTimeout(() => { repositionCrystal(); repositionRoom(); }, 40);
+      setTimeout(() => { repositionCrystal(); repositionRoom(); repositionPoster(); }, 40);
     });
   </script>
 </body>
