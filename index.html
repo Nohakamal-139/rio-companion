@@ -463,6 +463,7 @@
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: 18px;
+      align-items: start;
     }
 
     .bento-card {
@@ -474,7 +475,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 18px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
       transition: border-color 0.22s ease, transform 0.22s ease;
@@ -847,13 +848,13 @@
 
         <!-- Interactive Glowing Crystal Hero Stage -->
         <div class="crystal-stage" id="crystalStage">
-          <img class="crystal-hero-img" id="crystalImg" src="assets/hero_crystal_topaz.png" alt="Rio Glowing 3D Crystal" />
+          <img class="crystal-hero-img" id="crystalImg" src="assets/hero_obsidian_luffy.png?v=3" alt="Rio Obsidian Luffy" />
           <div class="crystal-tabs" role="tablist">
-            <button class="crystal-tab active" data-mat="topaz" data-img="assets/hero_crystal_topaz.png" data-i18n="mat_topaz">توباز</button>
-            <button class="crystal-tab" data-mat="cyber" data-img="assets/hero_crystal_cyber.png" data-i18n="mat_cyber">سايبر</button>
-            <button class="crystal-tab" data-mat="obsidian" data-img="assets/hero_crystal_obsidian.png" data-i18n="mat_obsidian">أوبسيديان + لوفي</button>
+            <button class="crystal-tab active" data-mat="obsidian" data-img="assets/hero_obsidian_luffy.png?v=3" data-i18n="mat_obsidian">أوبسيديان + لوفي</button>
+            <button class="crystal-tab" data-mat="classic" data-img="assets/hero_classic_law.png?v=3" data-i18n="mat_classic">كلاسيك + لاو</button>
+            <button class="crystal-tab" data-mat="topaz" data-img="assets/hero_topaz_luffy.png?v=3" data-i18n="mat_topaz">توباز (Lv.9)</button>
           </div>
-          <div class="stage-caption" data-i18n="stage_cap">جرّب تبدّل بين خامات الكريستال الـ 3D المضيئة</div>
+          <div class="stage-caption" data-i18n="stage_cap">تبدأ بـ «كلاسيك» و«أوبسيديان» — وتفتح باقي الكريستالات مع مستواك</div>
         </div>
       </div>
     </section>
@@ -869,16 +870,16 @@
               افتح VS Code وريو يقلب لوضع البرمجة تلقائياً، افتح Gemini يقلب لشات AI، ووقت المذاكرة يمسك الكراسة والقلم مع نور أباجورة دافي وشاشة مضيئة بنعومة.
             </p>
             <div class="mode-pills">
-              <button class="mode-pill active" data-room="assets/room_ai.png" data-i18n="rm_ai">شات AI</button>
-              <button class="mode-pill" data-room="assets/room_ps.png" data-i18n="rm_ps">بروبلم سولفينج</button>
-              <button class="mode-pill" data-room="assets/room_study.png" data-i18n="rm_study">مذاكرة</button>
+              <button class="mode-pill active" data-room="assets/room_ai.png?v=3" data-i18n="rm_ai">شات AI</button>
+              <button class="mode-pill" data-room="assets/room_ps.png?v=3" data-i18n="rm_ps">بروبلم سولفينج</button>
+              <button class="mode-pill" data-room="assets/room_study.png?v=3" data-i18n="rm_study">مذاكرة</button>
             </div>
             <p style="font-size: 0.84rem; color: var(--muted);" data-i18n="room_hint">
               مع راديو صوت البحر، نوت حيطة قابلة للتعديل، ساعة حائط، ودين دين موشي.
             </p>
           </div>
           <div class="room-preview">
-            <img id="roomImg" src="assets/room_ai.png" alt="Rio Study Room" data-zoom />
+            <img id="roomImg" src="assets/room_ai.png?v=3" alt="Rio Study Room" data-zoom />
           </div>
         </div>
       </div>
@@ -902,7 +903,7 @@
               <p data-i18n="b1_d">منصة معاينة حية تقدر تبدّل فيها بين الكريستالات المضيئة، القبعات، الهوديات، وإكسسوارات الوجه والظهر في لحظة.</p>
             </div>
             <div class="bento-media">
-              <img src="assets/style_hub.png" alt="Rio Style Hub" data-zoom />
+              <img src="assets/style_hub.png?v=3" alt="Rio Style Hub" data-zoom />
             </div>
           </div>
 
@@ -912,7 +913,7 @@
               <p data-i18n="b2_d">كل جلسة تركيز ومهمة بتزوّد خبرتك ومكافأتك وتفتحلك خامات كريستال نادرة.</p>
             </div>
             <div class="bento-media poster">
-              <img src="assets/wanted_poster.png" alt="Rio Wanted Poster" data-zoom />
+              <img src="assets/wanted_poster.png?v=3" alt="Rio Wanted Poster" data-zoom />
             </div>
           </div>
 
@@ -922,7 +923,7 @@
               <p data-i18n="b3_d">لما تقول لريو «اتأكد إني خلصت شابتر 1» بيسألك ويستنى ردك — تعلّم إنها تمت أو تأجّلها بضغطة زر.</p>
             </div>
             <div class="bento-media card-shot">
-              <img src="assets/checkin_card.png" alt="Interactive Check-in" data-zoom />
+              <img src="assets/checkin_card.png?v=3" alt="Interactive Check-in" data-zoom />
             </div>
           </div>
 
@@ -932,7 +933,7 @@
               <p data-i18n="b4_d">مهامك المتبقية، عدّاد أقرب امتحان، البطارية ومساحة الجهاز، وبدء جلسة تركيز بضغطة واحدة.</p>
             </div>
             <div class="bento-media card-shot">
-              <img src="assets/daily_briefing.png" alt="Daily Briefing" data-zoom />
+              <img src="assets/daily_briefing.png?v=3" alt="Daily Briefing" data-zoom />
             </div>
           </div>
         </div>
@@ -1177,10 +1178,10 @@
         m1: "Windows 10 / 11 بدون Python",
         m2: "محلي 100% وآمن",
         m3: "تحديث تلقائي بضغطة زر",
-        mat_topaz: "توباز",
-        mat_cyber: "سايبر",
         mat_obsidian: "أوبسيديان + لوفي",
-        stage_cap: "جرّب تبدّل بين خامات الكريستال الـ 3D المضيئة",
+        mat_classic: "كلاسيك + لاو",
+        mat_topaz: "توباز (Lv.9)",
+        stage_cap: "تبدأ بـ «كلاسيك» و«أوبسيديان» — وتفتح باقي الكريستالات مع مستواك",
         room_lbl: "STUDY ROOM • 60FPS",
         room_title: "أوضة مذاكرة حيّة تتغير حسب اللي بتعمله",
         room_desc: "افتح VS Code وريو يقلب لوضع البرمجة تلقائياً، افتح Gemini يقلب لشات AI، ووقت المذاكرة يمسك الكراسة والقلم مع نور أباجورة دافي وشاشة مضيئة بنعومة.",
@@ -1258,10 +1259,10 @@
         m1: "Windows 10 / 11 • No Python",
         m2: "100% Local-First",
         m3: "One-Click Auto-Updates",
-        mat_topaz: "Topaz",
-        mat_cyber: "Cyber",
         mat_obsidian: "Obsidian + Luffy",
-        stage_cap: "Switch between glowing 3D crystal materials",
+        mat_classic: "Classic + Law",
+        mat_topaz: "Topaz (Lv.9)",
+        stage_cap: "Start with Classic & Obsidian — unlock more crystals as you level up",
         room_lbl: "STUDY ROOM • 60FPS",
         room_title: "A Live Study Room That Adapts to Your Work",
         room_desc: "Open VS Code and Rio switches to Problem Solving automatically, open Gemini for AI Chat, or grab the notebook during study sessions under a warm desk lamp.",
