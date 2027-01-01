@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rio Companion — رفيقك الذكي على سطح المكتب</title>
+  <meta name="description" content="ريو — رفيق ديسكتوب ذكي للمذاكرة والتركيز مع أوضة مذاكرة تفاعلية، أوامر صوتية بالمصري، تذكيرات ذكية، وخامات كريستال ثلاثية الأبعاد." />
+  <link rel="icon" type="image/png" href="assets/rio_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0e16;
+      --bg-elev: rgba(22, 25, 38, 0.72);
+      --bg-card: rgba(26, 29, 44, 0.64);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(208, 114, 150, 0.42);
+      --text: #f3f5fa;
+      --muted: #9aa4bc;
+      --accent: #cc6b90;
+      --accent-bright: #e385a8;
+      --amber: #f5b041;
+      --teal: #5eead4;
+      --radius: 22px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Ambient background glows */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(640px 440px at 82% 8%, rgba(204, 107, 144, 0.16), transparent 65%),
+        radial-gradient(560px 420px at 14% 26%, rgba(245, 176, 65, 0.09), transparent 65%),
+        radial-gradient(520px 380px at 78% 72%, rgba(94, 234, 212, 0.07), transparent 65%);
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      padding: 0 12px;
+    }
+
+    .nav {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(18, 21, 32, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(204, 107, 144, 0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #a94f75);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(204, 107, 144, 0.34);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 36px rgba(204, 107, 144, 0.48);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.86rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 74px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(204, 107, 144, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-bright);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.3vw, 3.35rem);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 15%, var(--accent-bright) 68%, var(--amber) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-item svg { color: var(--teal); flex-shrink: 0; }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .glass-frame {
+      position: relative;
+      padding: 14px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(20, 23, 35, 0.72));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .glass-frame img {
+      display: block;
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .float-badge {
+      position: absolute;
+      bottom: -18px;
+      inset-inline-start: -14px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: rgba(18, 21, 33, 0.92);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .float-badge span.sub {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section { padding: 68px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 42px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .shot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      backdrop-filter: blur(14px);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      cursor: zoom-in;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .shot-card.wide { grid-column: span 2; }
+
+    .shot-img-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f111a;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 16 / 10;
+    }
+
+    .shot-card.tall .shot-img-wrap { aspect-ratio: 16 / 10; }
+
+    .shot-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .shot-meta h3 { font-size: 1rem; font-weight: 700; margin-bottom: 3px; }
+    .shot-meta p { font-size: 0.86rem; color: var(--muted); }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      backdrop-filter: blur(14px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .feat-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(204, 107, 144, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .feat-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .feat-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      position: relative;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #9c476c);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .step-card h3 { font-size: 1.04rem; font-weight: 700; margin-bottom: 8px; }
+    .step-card p { font-size: 0.9rem; color: var(--muted); }
+
+    .callout {
+      background: rgba(245, 176, 65, 0.08);
+      border: 1px solid rgba(245, 176, 65, 0.34);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .callout svg { color: var(--amber); flex-shrink: 0; margin-top: 3px; }
+    .callout h4 { font-size: 0.98rem; color: #fde68a; margin-bottom: 4px; }
+    .callout p { font-size: 0.88rem; color: #d8dee9; }
+    .kbd {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: 'Inter', monospace;
+      font-size: 0.82rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Security */
+    .sec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .sec-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .sec-card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 6px; color: var(--teal); }
+    .sec-card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* Coming Soon Banner */
+    .soon-card {
+      background: linear-gradient(135deg, rgba(204, 107, 144, 0.14), rgba(24, 27, 42, 0.78));
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .soon-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(245, 176, 65, 0.16);
+      border: 1px solid rgba(245, 176, 65, 0.45);
+      color: #fde68a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .soon-card h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
+    .soon-card p { color: var(--muted); max-width: 620px; font-size: 0.94rem; }
+
+    /* Final CTA */
+    .cta-box {
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 46px 26px;
+      backdrop-filter: blur(18px);
+    }
+
+    .cta-box h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 10px; }
+    .cta-box p { color: var(--muted); margin-bottom: 24px; }
+
+    footer {
+      padding: 32px 0 46px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    footer a { color: var(--accent-bright); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 14, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-sub { margin-inline: auto; }
+      .hero-cta, .trust-row { justify-content: center; }
+      .float-badge { position: static; margin-top: 14px; justify-content: center; }
+      .gallery-grid, .features-grid, .steps-grid { grid-template-columns: 1fr 1fr; }
+      .shot-card.wide { grid-column: span 2; }
+      .sec-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 620px) {
+      .gallery-grid, .features-grid, .steps-grid, .sec-grid { grid-template-columns: 1fr; }
+      .shot-card.wide { grid-column: span 1; }
+      .nav { padding: 10px 14px; }
+      .hero { padding-top: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#top">
+        <img src="assets/rio_icon.png" alt="Rio Companion" />
+        <span data-i18n="brand">ريو — Rio Companion</span>
+      </a>
+      <div class="nav-links">
+        <a href="#screenshots" data-i18n="nav_shots">لقطات التطبيق</a>
+        <a href="#features" data-i18n="nav_features">المميزات</a>
+        <a href="#start" data-i18n="nav_start">إزاي تبدأ</a>
+        <a href="#security" data-i18n="nav_security">الأمان</a>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button">English</button>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Nohakamal-139/rio-companion/releases/download/v2.1.0/RioInstaller.exe" data-i18n="nav_dl">تحميل مجاني</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span data-i18n="hero_pill">الإصدار 2.1.1 • تحديثات تلقائية ذكية</span>
+          </div>
+          <h1>
+            <span class="gradient-text" data-i18n="hero_title">رفيقك الذكي على سطح المكتب للمذاكرة والتركيز</span>
+          </h1>
+          <p class="hero-sub" data-i18n="hero_sub">
+            ريو يعيش معاك على شاشة اللابتوب — أوضة مذاكرة تتفاعل مع البرامج اللي فاتحها، أوامر صوتية بالمصري والإنجليزي، مؤقت بومودورو، تذكيرات تفاعلية، و13 خامة كريستال 3D.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/Nohakamal-139/rio-companion/releases/download/v2.1.0/RioInstaller.exe">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="hero_dl">حمّل ريو للويندوز (مجاني)</span>
+            </a>
+            <a class="btn btn-ghost" href="#screenshots" data-i18n="hero_explore">شوف شكل التطبيق</a>
+          </div>
+          <div class="trust-row">
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="trust_win">Windows 10 / 11 بدون Python</span>
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="trust_local">بياناتك محلية 100%</span>
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="trust_auto">تحديث تلقائي بضغطة زر</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="glass-frame">
+            <img src="assets/room_ai.png" alt="Rio Study Room" />
+          </div>
+          <div class="float-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5b041" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div>
+              <div data-i18n="badge_title">أوضة مذاكرة حيّة 60fps</div>
+              <span class="sub" data-i18n="badge_sub">تتغير تلقائياً مع وقت اليوم والبرنامج المفتوح</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="shots_title">لقطات حقيقية من داخل ريو</h2>
+          <p data-i18n="shots_sub">اضغط على أي صورة لتكبيرها — تصميم زجاجي داكن هادي ومريح للعين أثناء المذاكرة الطويلة.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="shot-card wide" data-shot="assets/style_hub.png">
+            <div class="shot-img-wrap"><img src="assets/style_hub.png" alt="Style & 3D Crystals" /></div>
+            <div class="shot-meta">
+              <h3 data-i18n="s1_t">13 خامة كريستال 3D و22+ شخصية وهودي</h3>
+              <p data-i18n="s1_d">منصة معاينة حية تقدر تغيّر منها لبس ريو، خامته، إكسسواراته، والثيم في لحظة.</p>
+            </div>
+          </div>
+
+          <div class="shot-card" data-shot="assets/wanted_poster.png">
+            <div class="shot-img-wrap"><img src="assets/wanted_poster.png" alt="Wanted Bounty Poster" /></div>
+            <div class="shot-meta">
+              <h3 data-i18n="s2_t">بوستر المكافأة والمستويات</h3>
+              <p data-i18n="s2_d">كل جلسة تركيز ومهمة تخلصها بتزود خبرتك ومكافأتك وتفتحلك خامات جديدة.</p>
+            </div>
+          </div>
+
+          <div class="shot-card" data-shot="assets/room_ps.png">
+            <div class="shot-img-wrap"><img src="assets/room_ps.png" alt="Problem Solving Room" /></div>
+            <div class="shot-meta">
+              <h3 data-i18n="s3_t">أوضة مذاكرة ذكية بأوضاع متعددة</h3>
+              <p data-i18n="s3_d">تبدّل تلقائياً بين المذاكرة، البرمجة، شات AI، واللعب مع إضاءة أباجورة وشاشة هادية.</p>
+            </div>
+          </div>
+
+          <div class="shot-card" data-shot="assets/checkin_card.png">
+            <div class="shot-img-wrap"><img src="assets/checkin_card.png" alt="Interactive Check-in Card" /></div>
+            <div class="shot-meta">
+              <h3 data-i18n="s4_t">كارت «اتأكد / فكّرني» التفاعلي</h3>
+              <p data-i18n="s4_d">ريو بيسألك خلصت مهمتك ولا لسه ويستنى ردّك، أو يأجّلها بضغطة زر.</p>
+            </div>
+          </div>
+
+          <div class="shot-card" data-shot="assets/daily_briefing.png">
+            <div class="shot-img-wrap"><img src="assets/daily_briefing.png" alt="Daily Briefing" /></div>
+            <div class="shot-meta">
+              <h3 data-i18n="s5_t">بطاقة ملخص اليوم</h3>
+              <p data-i18n="s5_d">مهامك المتبقية، أقرب امتحان، حالة البطارية والمساحة، وبداية تركيز سريعة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="feat_title">كل اللي تحتاجه للتركيز في رفيق واحد</h2>
+          <p data-i18n="feat_sub">مش مجرد شخصية لطيفة على الشاشة — أداة إنتاجية متكاملة مصممة للطلبة والمبرمجين.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feat-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            </div>
+            <h3 data-i18n="f1_t">أوامر صوتية وعقل ذكي بالمصري</h3>
+            <p data-i18n="f1_d">اضغط Ctrl+Shift+Space أو Ctrl+K واتكلم طبيعي بالعربي أو الإنجليزي: شغّل تايمر، ضيف مهام، افتح برامج وملفات، أو اشرح اللي نسخته.</p>
+          </div>
+
+          <div class="feat-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3 data-i18n="f2_t">مؤقت بومودورو + وضع البريك + حارس التركيز</h3>
+            <p data-i18n="f2_d">جلسات 25 / 45 / 50 دقيقة أو مدة مخصصة أو وضع الفلو المفتوح، مع تنبيه ذكي لو فتحت سوشيال ميديا وقت المذاكرة.</p>
+          </div>
+
+          <div class="feat-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3 data-i18n="f3_t">المراقب الذكي (Smart Watcher)</h3>
+            <p data-i18n="f3_d">قول لريو «راقب التحميل» أو «راقب النت» أو «راقب البطارية» أو «راقب نافذة كروم» وهينبهك فور ما تخلص.</p>
+          </div>
+
+          <div class="feat-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+            </div>
+            <h3 data-i18n="f4_t">تقسيم الشاشة 50/50 والمودات</h3>
+            <p data-i18n="f4_d">اقسم شاشتك نصين لأي برنامجين بالصوت، أو شغّل «مود المذاكرة» يفتح تطبيقاتك وراديو المطر والتايمر مع بعض.</p>
+          </div>
+
+          <div class="feat-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3 data-i18n="f5_t">هوية مخصصة بالكامل ليك</h3>
+            <p data-i18n="f5_d">سمّي رفيقك بالعربي والإنجليزي، اختار اللقب وصيغة الخطاب (مؤنث/مذكر) ولغة الواجهة وأسلوب الكلام.</p>
+          </div>
+
+          <div class="feat-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </div>
+            <h3 data-i18n="f6_t">تحديثات تلقائية خفيفة</h3>
+            <p data-i18n="f6_d">ثبّت التطبيق مرة واحدة بس — وبعدها أي ميزة جديدة أو تحسين بيوصلك تلقائياً بضغطة زر من غير إعادة تثبيت.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Getting Started -->
+    <section id="start">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="start_title">إزاي تبدأ في 3 خطوات بسيطة</h2>
+          <p data-i18n="start_sub">التثبيت بياخد أقل من دقيقة ومش بيحتاج صلاحيات أدمن ولا تثبيت بايثون.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3 data-i18n="st1_t">حمّل وشغّل المثبّت</h3>
+            <p data-i18n="st1_d">نزّل RioInstaller.exe واضغط عليه — هيتثبت تلقائياً ويعملك اختصار على سطح المكتب، وأول ما يفتح هيحدّث نفسه لآخر إصدار.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3 data-i18n="st2_t">اختار اسم ولغة رفيقك</h3>
+            <p data-i18n="st2_d">جولة الترحيب التفاعلية هتساعدك تختار اللغة (عربي أو إنجليزي)، الاسم، والشكل في ثواني.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3 data-i18n="st3_t">فعّل العقل الذكي (اختياري)</h3>
+            <p data-i18n="st3_d">ريو بيشتغل أوفلاين بالكامل، ولو حابب يتكلم معاك طبيعي بالذكاء الاصطناعي أضف مفتاح Gemini المجاني من Google AI Studio في الإعدادات.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div>
+            <h4 data-i18n="smart_t">ملاحظة بخصوص رسالة Windows SmartScreen</h4>
+            <p data-i18n="smart_d">
+              لأن ريو مشروع مستقل جديد بدون شهادة توقيع مدفوعة، ممكن ويندوز يطلعلك شاشة زرقاء أول مرة بس (<span class="kbd">Windows protected your PC</span>). ده طبيعي تماماً — اضغط <span class="kbd">More info</span> وبعدها <span class="kbd">Run anyway</span> وهيتثبت فوراً بأمان.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section id="security">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="sec_title">مصمم بالخصوصية والأمان أولاً</h2>
+          <p data-i18n="sec_sub">بياناتك ومهامك بتاعتك أنت وبس — مفيش أي سيرفر بيتجسس على شغلك.</p>
+        </div>
+
+        <div class="sec-grid">
+          <div class="sec-card">
+            <h3 data-i18n="sec1_t">محلي 100% (Local-First)</h3>
+            <p data-i18n="sec1_d">مهامك، ملاحظاتك، تذكيراتك، وسجل الشات محفوظين في قاعدة بيانات SQLite على جهازك فقط.</p>
+          </div>
+          <div class="sec-card">
+            <h3 data-i18n="sec2_t">تشفير Windows DPAPI</h3>
+            <p data-i18n="sec2_d">مفتاح Gemini API بيتشفّر تلقائياً بتشفير الويندوز الخاص بحسابك ومش بيتخزن كنص مكشوف.</p>
+          </div>
+          <div class="sec-card">
+            <h3 data-i18n="sec3_t">تحقق بصمة SHA-256</h3>
+            <p data-i18n="sec3_d">كل تحديث تلقائي بيتفحص ببصمة SHA-256 ورابط GitHub الرسمي فقط قبل التثبيت.</p>
+          </div>
+          <div class="sec-card">
+            <h3 data-i18n="sec4_t">حماية الحافظة والأوامر</h3>
+            <p data-i18n="sec4_d">منع إرسال المفاتيح السرية بالخطأ من الحافظة، وحظر تشغيل السكريبتات الخطيرة من أوامر الذكاء الاصطناعي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Character Coming Soon -->
+    <section>
+      <div class="container">
+        <div class="soon-card">
+          <div>
+            <span class="soon-badge" data-i18n="soon_badge">قريباً — Coming Soon</span>
+            <h3 data-i18n="soon_title">اطلب شخصيتك الخاصة الحصرية</h3>
+            <p data-i18n="soon_desc">
+              قريباً هتقدر تطلب تصميم شخصية حصرية ليك بمقاسات مضبوطة تشتغل مع كل هدوم وإكسسوارات وحركات أوضة المذاكرة في ريو.
+            </p>
+          </div>
+          <span class="btn btn-ghost" style="cursor: default; opacity: 0.78;" data-i18n="soon_btn">قريباً</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <h2 data-i18n="cta_title">جاهز تبدأ مذاكرة برفقة ريو؟</h2>
+          <p data-i18n="cta_sub">حمّل النسخة المجانية للويندوز دلوقتي — وأي تحديث جديد هيوصلك تلقائياً.</p>
+          <a class="btn btn-primary" href="https://github.com/Nohakamal-139/rio-companion/releases/download/v2.1.0/RioInstaller.exe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="cta_btn">تحميل RioInstaller.exe للويندوز</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <span data-i18n="footer_txt">Rio Companion v2.1.1 — صُنع بحب للطلبة والمبرمجين</span>
+        &nbsp;•&nbsp;
+        <a href="https://github.com/Nohakamal-139/rio-companion/releases" target="_blank" rel="noopener">GitHub Releases</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <script>
+    const I18N = {
+      ar: {
+        brand: "ريو — Rio Companion",
+        nav_shots: "لقطات التطبيق",
+        nav_features: "المميزات",
+        nav_start: "إزاي تبدأ",
+        nav_security: "الأمان",
+        nav_dl: "تحميل مجاني",
+        hero_pill: "الإصدار 2.1.1 • تحديثات تلقائية ذكية",
+        hero_title: "رفيقك الذكي على سطح المكتب للمذاكرة والتركيز",
+        hero_sub: "ريو يعيش معاك على شاشة اللابتوب — أوضة مذاكرة تتفاعل مع البرامج اللي فاتحها، أوامر صوتية بالمصري والإنجليزي، مؤقت بومودورو، تذكيرات تفاعلية، و13 خامة كريستال 3D.",
+        hero_dl: "حمّل ريو للويندوز (مجاني)",
+        hero_explore: "شوف شكل التطبيق",
+        trust_win: "Windows 10 / 11 بدون Python",
+        trust_local: "بياناتك محلية 100%",
+        trust_auto: "تحديث تلقائي بضغطة زر",
+        badge_title: "أوضة مذاكرة حيّة 60fps",
+        badge_sub: "تتغير تلقائياً مع وقت اليوم والبرنامج المفتوح",
+        shots_title: "لقطات حقيقية من داخل ريو",
+        shots_sub: "اضغط على أي صورة لتكبيرها — تصميم زجاجي داكن هادي ومريح للعين أثناء المذاكرة الطويلة.",
+        s1_t: "13 خامة كريستال 3D و22+ شخصية وهودي",
+        s1_d: "منصة معاينة حية تقدر تغيّر منها لبس ريو، خامته، إكسسواراته، والثيم في لحظة.",
+        s2_t: "بوستر المكافأة والمستويات",
+        s2_d: "كل جلسة تركيز ومهمة تخلصها بتزود خبرتك ومكافأتك وتفتحلك خامات جديدة.",
+        s3_t: "أوضة مذاكرة ذكية بأوضاع متعددة",
+        s3_d: "تبدّل تلقائياً بين المذاكرة، البرمجة، شات AI، واللعب مع إضاءة أباجورة وشاشة هادية.",
+        s4_t: "كارت «اتأكد / فكّرني» التفاعلي",
+        s4_d: "ريو بيسألك خلصت مهمتك ولا لسه ويستنى ردّك، أو يأجّلها بضغطة زر.",
+        s5_t: "بطاقة ملخص اليوم",
+        s5_d: "مهامك المتبقية، أقرب امتحان، حالة البطارية والمساحة، وبداية تركيز سريعة.",
+        feat_title: "كل اللي تحتاجه للتركيز في رفيق واحد",
+        feat_sub: "مش مجرد شخصية لطيفة على الشاشة — أداة إنتاجية متكاملة مصممة للطلبة والمبرمجين.",
+        f1_t: "أوامر صوتية وعقل ذكي بالمصري",
+        f1_d: "اضغط Ctrl+Shift+Space أو Ctrl+K واتكلم طبيعي بالعربي أو الإنجليزي: شغّل تايمر، ضيف مهام، افتح برامج وملفات، أو اشرح اللي نسخته.",
+        f2_t: "مؤقت بومودورو + وضع البريك + حارس التركيز",
+        f2_d: "جلسات 25 / 45 / 50 دقيقة أو مدة مخصصة أو وضع الفلو المفتوح، مع تنبيه ذكي لو فتحت سوشيال ميديا وقت المذاكرة.",
+        f3_t: "المراقب الذكي (Smart Watcher)",
+        f3_d: "قول لريو «راقب التحميل» أو «راقب النت» أو «راقب البطارية» أو «راقب نافذة كروم» وهينبهك فور ما تخلص.",
+        f4_t: "تقسيم الشاشة 50/50 والمودات",
+        f4_d: "اقسم شاشتك نصين لأي برنامجين بالصوت، أو شغّل «مود المذاكرة» يفتح تطبيقاتك وراديو المطر والتايمر مع بعض.",
+        f5_t: "هوية مخصصة بالكامل ليك",
+        f5_d: "سمّي رفيقك بالعربي والإنجليزي، اختار اللقب وصيغة الخطاب (مؤنث/مذكر) ولغة الواجهة وأسلوب الكلام.",
+        f6_t: "تحديثات تلقائية خفيفة",
+        f6_d: "ثبّت التطبيق مرة واحدة بس — وبعدها أي ميزة جديدة أو تحسين بيوصلك تلقائياً بضغطة زر من غير إعادة تثبيت.",
+        start_title: "إزاي تبدأ في 3 خطوات بسيطة",
+        start_sub: "التثبيت بياخد أقل من دقيقة ومش بيحتاج صلاحيات أدمن ولا تثبيت بايثون.",
+        st1_t: "حمّل وشغّل المثبّت",
+        st1_d: "نزّل RioInstaller.exe واضغط عليه — هيتثبت تلقائياً ويعملك اختصار على سطح المكتب، وأول ما يفتح هيحدّث نفسه لآخر إصدار.",
+        st2_t: "اختار اسم ولغة رفيقك",
+        st2_d: "جولة الترحيب التفاعلية هتساعدك تختار اللغة (عربي أو إنجليزي)، الاسم، والشكل في ثواني.",
+        st3_t: "فعّل العقل الذكي (اختياري)",
+        st3_d: "ريو بيشتغل أوفلاين بالكامل، ولو حابب يتكلم معاك طبيعي بالذكاء الاصطناعي أضف مفتاح Gemini المجاني من Google AI Studio في الإعدادات.",
+        smart_t: "ملاحظة بخصوص رسالة Windows SmartScreen",
+        smart_d: 'لأن ريو مشروع مستقل جديد بدون شهادة توقيع مدفوعة، ممكن ويندوز يطلعلك شاشة زرقاء أول مرة بس (<span class="kbd">Windows protected your PC</span>). ده طبيعي تماماً — اضغط <span class="kbd">More info</span> وبعدها <span class="kbd">Run anyway</span> وهيتثبت فوراً بأمان.',
+        sec_title: "مصمم بالخصوصية والأمان أولاً",
+        sec_sub: "بياناتك ومهامك بتاعتك أنت وبس — مفيش أي سيرفر بيتجسس على شغلك.",
+        sec1_t: "محلي 100% (Local-First)",
+        sec1_d: "مهامك، ملاحظاتك، تذكيراتك، وسجل الشات محفوظين في قاعدة بيانات SQLite على جهازك فقط.",
+        sec2_t: "تشفير Windows DPAPI",
+        sec2_d: "مفتاح Gemini API بيتشفّر تلقائياً بتشفير الويندوز الخاص بحسابك ومش بيتخزن كنص مكشوف.",
+        sec3_t: "تحقق بصمة SHA-256",
+        sec3_d: "كل تحديث تلقائي بيتفحص ببصمة SHA-256 ورابط GitHub الرسمي فقط قبل التثبيت.",
+        sec4_t: "حماية الحافظة والأوامر",
+        sec4_d: "منع إرسال المفاتيح السرية بالخطأ من الحافظة، وحظر تشغيل السكريبتات الخطيرة من أوامر الذكاء الاصطناعي.",
+        soon_badge: "قريباً — Coming Soon",
+        soon_title: "اطلب شخصيتك الخاصة الحصرية",
+        soon_desc: "قريباً هتقدر تطلب تصميم شخصية حصرية ليك بمقاسات مضبوطة تشتغل مع كل هدوم وإكسسوارات وحركات أوضة المذاكرة في ريو.",
+        soon_btn: "قريباً",
+        cta_title: "جاهز تبدأ مذاكرة برفقة ريو؟",
+        cta_sub: "حمّل النسخة المجانية للويندوز دلوقتي — وأي تحديث جديد هيوصلك تلقائياً.",
+        cta_btn: "تحميل RioInstaller.exe للويندوز",
+        footer_txt: "Rio Companion v2.1.1 — صُنع بحب للطلبة والمبرمجين"
+      },
+      en: {
+        brand: "Rio Companion",
+        nav_shots: "Screenshots",
+        nav_features: "Features",
+        nav_start: "Get Started",
+        nav_security: "Security",
+        nav_dl: "Free Download",
+        hero_pill: "Version 2.1.1 • Smart Auto-Updates",
+        hero_title: "Your Smart Desktop Companion for Study & Deep Focus",
+        hero_sub: "Rio lives right on your desktop — an interactive study room that adapts to your active apps, natural voice & chat commands, Pomodoro timers, interactive check-ins, and 13 3D crystal materials.",
+        hero_dl: "Download for Windows (Free)",
+        hero_explore: "See Screenshots",
+        trust_win: "Windows 10 / 11 • No Python needed",
+        trust_local: "100% Local-First Privacy",
+        trust_auto: "One-Click Auto-Updates",
+        badge_title: "Live 60fps Study Room",
+        badge_sub: "Adapts automatically to time of day & open apps",
+        shots_title: "Real Screenshots from Rio",
+        shots_sub: "Click any screenshot to zoom — frosted dark glass UI crafted for long study sessions.",
+        s1_t: "13 3D Crystal Materials & 22+ Outfits",
+        s1_d: "Live preview stage to customize hats, hoodies, accessories, materials, and themes instantly.",
+        s2_t: "Bounty Poster & Level Progression",
+        s2_d: "Every focus session and completed task earns XP, grows your bounty, and unlocks rare crystals.",
+        s3_t: "Smart Adaptive Study Room",
+        s3_d: "Switches automatically between Study, Problem Solving, AI Chat, and Gaming with warm desk lighting.",
+        s4_t: "Interactive Check-in & Reminder Cards",
+        s4_d: "Rio asks if you finished your task and waits for your answer — mark done or snooze in one click.",
+        s5_t: "Daily Briefing Card",
+        s5_d: "Pending tasks, nearest exam countdown, battery & disk status, and quick focus launch.",
+        feat_title: "Everything You Need to Stay Focused",
+        feat_sub: "More than a cute desktop pet — a complete productivity companion built for students and developers.",
+        f1_t: "Natural Voice & AI Chat (Arabic + English)",
+        f1_d: "Press Ctrl+Shift+Space or Ctrl+K to start timers, manage tasks, open apps/files, or explain copied clipboard text.",
+        f2_t: "Pomodoro, Break Mode & Focus Guard",
+        f2_d: "25 / 45 / 50 min presets, custom durations, or open Flow Mode — plus gentle alerts when social media distracts you.",
+        f3_t: "Smart Watcher",
+        f3_d: "Watch downloads, internet recovery, battery charge levels, or specific windows and get notified the moment they finish.",
+        f4_t: "50/50 Window Snapping & Custom Modes",
+        f4_d: "Split two apps side-by-side by voice, or launch a Study Mode that opens your apps, rain radio, and timer together.",
+        f5_t: "Fully Customizable Identity",
+        f5_d: "Rename your companion in Arabic & English, set your nickname, addressing style, language, and AI speech tone.",
+        f6_t: "Lightweight Automatic Updates",
+        f6_d: "Install once — future improvements and new features arrive automatically in seconds without reinstalling.",
+        start_title: "Get Started in 3 Simple Steps",
+        start_sub: "Takes under a minute — no admin permissions or Python installation required.",
+        st1_t: "Download & Run Installer",
+        st1_d: "Run RioInstaller.exe to install cleanly and create your Desktop shortcut. Rio auto-updates to the latest patch on launch.",
+        st2_t: "Personalize Your Companion",
+        st2_d: "The interactive welcome tour lets you pick your language, companion name, and look in seconds.",
+        st3_t: "Enable AI Brain (Optional)",
+        st3_d: "Rio works offline out of the box. Add a free Gemini API key from Google AI Studio in Settings for natural AI chat & voice.",
+        smart_t: "Note about Windows SmartScreen",
+        smart_d: 'Because Rio is an independent app without a paid code-signing certificate, Windows may show a blue prompt (<span class="kbd">Windows protected your PC</span>) on first run. Click <span class="kbd">More info</span> then <span class="kbd">Run anyway</span> to install safely.',
+        sec_title: "Built with Privacy & Security First",
+        sec_sub: "Your tasks, notes, and keys stay on your own device — never collected on any server.",
+        sec1_t: "100% Local-First",
+        sec1_d: "All tasks, notes, reminders, and chat history live in a local SQLite database on your PC.",
+        sec2_t: "Windows DPAPI Encryption",
+        sec2_d: "Your Gemini API key is encrypted at rest using Windows DPAPI tied to your user account.",
+        sec3_t: "SHA-256 Verified Updates",
+        sec3_d: "Every hot-patch is verified against its SHA-256 checksum and official GitHub URL before extraction.",
+        sec4_t: "Clipboard & Action Guards",
+        sec4_d: "Blocks accidental secret/API key leaks from clipboard and prevents AI actions from launching dangerous scripts.",
+        soon_badge: "Coming Soon",
+        soon_title: "Request Your Exclusive Custom Character",
+        soon_desc: "Soon you'll be able to commission a bespoke character tailored to fit every Rio outfit, accessory, and study room animation.",
+        soon_btn: "Coming Soon",
+        cta_title: "Ready to study with Rio?",
+        cta_sub: "Download Rio Companion for Windows free — future updates arrive automatically.",
+        cta_btn: "Download RioInstaller.exe for Windows",
+        footer_txt: "Rio Companion v2.1.1 — Crafted for students & builders"
+      }
+    };
+
+    let currentLang = "ar";
+    const toggleBtn = document.getElementById("langToggle");
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const html = document.documentElement;
+      html.lang = lang;
+      html.dir = lang === "ar" ? "rtl" : "ltr";
+      toggleBtn.textContent = lang === "ar" ? "English" : "العربية";
+      document.title = lang === "ar"
+        ? "Rio Companion — رفيقك الذكي على سطح المكتب"
+        : "Rio Companion — Your Smart Desktop Study Companion";
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          if (key === "smart_d") {
+            el.innerHTML = dict[key];
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      applyLang(currentLang === "ar" ? "en" : "ar");
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    document.querySelectorAll("[data-shot]").forEach((card) => {
+      card.addEventListener("click", () => {
+        lightboxImg.src = card.getAttribute("data-shot");
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
